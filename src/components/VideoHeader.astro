@@ -1,11 +1,12 @@
 ---
 interface Props {
   title?: string;
+  tagline?: string;
   source: string;
   abstract: string;
 }
 
-const { title, abstract, source } = Astro.props as Props;
+const { title, tagline, abstract, source } = Astro.props as Props;
 ---
 
 <header class="relative flex flex-col gap-6 items-center min-h-screen !w-full !mx-0 !px-0 !pb-0">
@@ -27,7 +28,10 @@ const { title, abstract, source } = Astro.props as Props;
   <!-- Text content -->
   <div class="relative z-10 flex flex-col flex-1 justify-center items-center text-white px-4">
     {title && (
-      <h1 class="text-3xl md:text-4xl font-semibold max-w-3xl mx-auto mb-10" set:html={title}></h1>
+      <h1 class={`text-3xl md:text-4xl font-semibold max-w-3xl mx-auto ${tagline ? 'mb-3' : 'mb-10'}`} set:html={title}></h1>
+    )}
+    {tagline && (
+      <h2 class="text-lg md:text-xl font-medium max-w-3xl mx-auto mb-10" set:html={tagline}></h2>
     )}
     <div class="text-center max-w-3xl">
       <p class="text-lg md:text-xl" set:html={abstract}></p>

@@ -5,10 +5,16 @@ import Footer from "../components/Footer.astro";
 
 interface Props {
   title?: string;
+  description?: string;
   navDark?: boolean;
 }
 
-const { title = "Gabriel Forn-Cuní", navDark = false } = Astro.props;
+const {
+  title = "Gabriel Forn-Cuní",
+  description = "I study how macrophages make metabolic decisions inside living tissue and turn those decisions to novel therapies.",
+  navDark = false,
+} = Astro.props;
+
 ---
 
 <html lang="en" class="dark">
@@ -17,6 +23,7 @@ const { title = "Gabriel Forn-Cuní", navDark = false } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <!-- Runs before paint to avoid flash of wrong theme -->
